@@ -33,7 +33,7 @@ public class ToDoApp {
             case 1 -> viewTasks(0);
             case 2 -> addTask();
             case 3 -> deleteTasks();
-            case 4 -> System.out.println("This functionality is under development. \n");
+            case 4 -> editTask();
             case 5 -> System.exit(0);
         }
     }
@@ -103,6 +103,7 @@ public class ToDoApp {
             } else {
                 System.exit(0);
             }
+            displayMenu();
         }
 
 
@@ -148,6 +149,24 @@ public class ToDoApp {
             displayMenu();
         }
     }
+    private void editTask() {
 
+        if (tasks.isEmpty()) {
+            System.out.println("You do not have any active tasks! \n");
+        } else {
+            Scanner Scanner = new Scanner(System.in);
+            viewTasks(0);
+            System.out.println("Which task would you like to edit?");
+            int taskId = Scanner.nextInt();
+            System.out.println("Edit your task: ");
+            String edited = Scanner.nextLine();
+            while(edited.trim().isEmpty()) {
+                edited = Scanner.nextLine();
+            }
+            tasks.set(taskId - 1, new Task(edited));
+            System.out.println("Task has been edited successfully. \n");
+            displayMenu();
+        }
 
+    }
 }
